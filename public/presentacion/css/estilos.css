@@ -629,6 +629,21 @@ body {
 }
 .enlace:hover { color: var(--texto); border-color: var(--linea-fuerte); }
 
+/* Las tres capas del ecosistema: datos, módulos y seguridad */
+.capas { display: grid; gap: 8px; margin: 0 0 22px; }
+.capa {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(4, 118, 217, 0.08);
+  border: 1px solid var(--linea);
+}
+.capa dt { font: 600 11px/1.3 var(--dato); letter-spacing: 0.12em; text-transform: uppercase; color: var(--cian); }
+.capa dd { margin: 0; font-size: 13px; line-height: 1.5; color: var(--texto-medio); }
+
 .hitos-resumen { display: grid; gap: 12px; margin-bottom: 22px; }
 .hito-resumen { border: 1px solid var(--linea); border-radius: 13px; padding: 14px; }
 .hito-resumen h3 { font: 600 14px/1.3 var(--cuerpo); margin: 0 0 4px; }
@@ -706,3 +721,22 @@ body {
   * { transition: none !important; animation: none !important; }
   #escenario { scroll-behavior: auto; }
 }
+
+/* ───────── Barras de desplazamiento ─────────
+   La página se recorre con la rueda, las flechas y los puntos: su barra
+   no se muestra. La ficha conserva una barra fina, casi invisible, que
+   se aviva al pasar el mouse para que se sepa que hay más contenido. */
+
+#escenario { scrollbar-width: none; }
+#escenario::-webkit-scrollbar { display: none; }
+
+.ficha {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(130, 176, 240, 0.18) transparent;
+}
+.ficha:hover { scrollbar-color: rgba(4, 178, 217, 0.45) transparent; }
+.ficha::-webkit-scrollbar { width: 6px; }
+.ficha::-webkit-scrollbar-track { background: transparent; }
+.ficha::-webkit-scrollbar-button { display: none; }
+.ficha::-webkit-scrollbar-thumb { background: rgba(130, 176, 240, 0.18); border-radius: 999px; }
+.ficha:hover::-webkit-scrollbar-thumb { background: rgba(4, 178, 217, 0.45); }

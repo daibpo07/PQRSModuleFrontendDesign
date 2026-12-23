@@ -35,8 +35,11 @@ export function crearPanel(raiz, { alPedirModulo } = {}) {
     raiz.innerHTML = `
       <span class="insignia ecosistema" data-anima><span class="chispa"></span>Ecosistema</span>
       <h2 data-anima>${MARCA.lema}</h2>
-      <p class="pie-ficha" data-anima>Cada módulo se contrata por separado y todos comparten la misma información del cliente.</p>
+      <p class="pie-ficha" data-anima>Un ecosistema de servicios centralizados: cada módulo se contrata por separado y todos se apoyan en la misma fuente de datos.</p>
       <p class="resumen-ficha" data-anima>${MARCA.entrada}</p>
+      <dl class="capas" data-anima>
+        ${MARCA.capas.map(([t, d]) => `<div class="capa"><dt>${t}</dt><dd>${d}</dd></div>`).join("")}
+      </dl>
       <div class="hitos-resumen">
         <div class="hito-resumen produccion" data-anima>
           <h3>Hito 1 · En producción</h3>

@@ -11,7 +11,13 @@ export const MARCA = {
   nombre: "ConceptOS",
   lema: "Ocho módulos que operan como un solo organismo",
   entrada:
-    "Lo que entra por un canal queda disponible en todos los demás: una respuesta a una campaña abre una conversación, un crédito desembolsado dispara una encuesta, una mora detectada lanza un preventivo de pago.",
+    "ConceptOS reúne la información que hoy vive dispersa y la convierte en una fuente única y confiable. Por eso lo que entra por un canal queda disponible en todos los demás: una respuesta a una campaña abre una conversación, un crédito desembolsado dispara una encuesta, una mora detectada lanza un preventivo de pago.",
+  // Las tres capas del ecosistema que muestra el panorama general
+  capas: [
+    ["Datos", "Recopilados, gobernados y en una sola fuente para toda la organización."],
+    ["Módulos", "Atención, originación, cobranza y conocimiento hablan un mismo lenguaje."],
+    ["Seguridad", "Cada cliente con su entorno propio y sus datos cifrados."],
+  ],
 }
 
 export const HITOS = {
