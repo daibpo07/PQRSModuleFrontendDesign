@@ -47,7 +47,7 @@ export function crearPanel(raiz, { alPedirModulo } = {}) {
         </div>
         <div class="hito-resumen hito2" data-anima>
           <h3>Hito 2 · En producción</h3>
-          <p>Gestión Comercial, Cobranza y Jurídica, y Base de Conocimiento.</p>
+          <p>Gestión Comercial, Cobranza y Jurídica, y Ecosistema de Micro Aprendizaje.</p>
         </div>
       </div>
       <p class="rotulo-bloque" data-anima>Abre un módulo</p>

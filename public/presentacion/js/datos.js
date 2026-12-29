@@ -175,11 +175,11 @@ export const MODULOS = [
   },
   {
     id: "conocimiento",
-    corto: "Base de Conocimiento",
+    corto: "Ecosistema de Micro Aprendizaje",
     hito: 2,
     orden: "Módulo 08",
-    rotulo: "Base de Conocimiento",
-    titulo: "Base de Conocimiento",
+    rotulo: "Ecosistema de Micro Aprendizaje",
+    titulo: "Ecosistema de Micro Aprendizaje",
     subtitulo: "El cerebro de la plataforma",
     resumen: "Un repositorio único que pone la misma respuesta en manos de toda la empresa.",
     capacidades: [
