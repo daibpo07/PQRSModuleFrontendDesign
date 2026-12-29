@@ -2,8 +2,8 @@
    ConceptOS · presentación
 
    Paleta de marca sobre azul casi negro. El cian
-   marca lo que está en producción y el verde lo
-   proyectado; esa pareja de color es la que
+   marca el Hito 1 (MVP) y el verde el Hito 2; los
+   dos están en producción y esa pareja de color
    ordena toda la pieza.
 ───────────────────────────────────────────── */
 
@@ -249,8 +249,8 @@ body {
   gap: 10px;
 }
 .cifra dd span { font: 500 12px/1.4 var(--cuerpo); color: var(--texto-suave); }
-.cifra.produccion dd { color: var(--cian); }
-.cifra.proyectado dd { color: var(--verde); }
+.cifra.hito1 dd { color: var(--cian); }
+.cifra.hito2 dd { color: var(--verde); }
 
 .teclas {
   position: absolute;
@@ -424,18 +424,6 @@ body {
     0 0 36px 8px color-mix(in srgb, var(--tono) 55%, transparent);
   transition: box-shadow 0.25s, transform 0.25s;
 }
-.nodo.proyectado .orbe {
-  width: clamp(13px, 2.3vh, 19px);
-  height: clamp(13px, 2.3vh, 19px);
-  background: radial-gradient(circle at 34% 30%, #fff 4%, var(--tono) 60%, color-mix(in srgb, var(--tono) 35%, transparent));
-}
-.nodo.proyectado .orbe::after {
-  content: "";
-  position: absolute;
-  inset: -10px;
-  border: 1.4px dashed color-mix(in srgb, var(--tono) 65%, transparent);
-  border-radius: 50%;
-}
 
 /* Satélites: tres chispas girando despacio alrededor del orbe */
 .satelites { position: absolute; inset: -16px; animation: girar 18s linear infinite; }
@@ -550,8 +538,8 @@ body {
   border-radius: 999px;
   border: 1px solid currentColor;
 }
-.insignia.produccion { color: var(--cian); }
-.insignia.proyectado { color: var(--verde); }
+.insignia.hito1 { color: var(--cian); }
+.insignia.hito2 { color: var(--verde); }
 .insignia.ecosistema { color: var(--azul-claro); }
 
 .encabezado-ficha { display: flex; gap: 14px; align-items: flex-start; margin-top: 18px; }
@@ -648,8 +636,8 @@ body {
 .hito-resumen { border: 1px solid var(--linea); border-radius: 13px; padding: 14px; }
 .hito-resumen h3 { font: 600 14px/1.3 var(--cuerpo); margin: 0 0 4px; }
 .hito-resumen p { margin: 0; font-size: 13px; color: var(--texto-suave); }
-.hito-resumen.produccion { border-left: 3px solid var(--cian); }
-.hito-resumen.proyectado { border-left: 3px solid var(--verde); }
+.hito-resumen.hito1 { border-left: 3px solid var(--cian); }
+.hito-resumen.hito2 { border-left: 3px solid var(--verde); }
 
 .cerrar-ficha {
   position: absolute;
@@ -681,8 +669,8 @@ body {
   overflow: hidden;
 }
 .carril::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; }
-.carril.produccion::before { background: linear-gradient(90deg, var(--cian), transparent); }
-.carril.proyectado::before { background: linear-gradient(90deg, var(--verde), transparent); }
+.carril.hito1::before { background: linear-gradient(90deg, var(--cian), transparent); }
+.carril.hito2::before { background: linear-gradient(90deg, var(--verde), transparent); }
 .carril h3 {
   font-family: var(--display);
   font-weight: 800;
@@ -707,11 +695,10 @@ body {
   transition: border-color 0.2s, transform 0.2s, background 0.2s;
 }
 .carril li button:hover { transform: translateX(4px); background: var(--superficie-alta); }
-.carril.produccion li button:hover { border-color: rgba(4, 178, 217, 0.5); }
-.carril.proyectado li button:hover { border-color: rgba(75, 166, 88, 0.5); }
+.carril.hito1 li button:hover { border-color: rgba(4, 178, 217, 0.5); }
+.carril.hito2 li button:hover { border-color: rgba(75, 166, 88, 0.5); }
 .carril li b { font-size: 14.5px; font-weight: 600; }
 .carril li span { font-size: 12.5px; color: var(--texto-suave); }
-.carril.proyectado li button { border-style: dashed; }
 
 /* ───────── Accesibilidad ───────── */
 

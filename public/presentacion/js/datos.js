@@ -1,8 +1,8 @@
 /* ─────────────────────────────────────────────
    Los ocho módulos de ConceptOS
 
-   Hito 1 es lo que está en producción; Hito 2 es
-   alcance proyectado. Los textos de esta lista
+   Los ocho están en producción: Hito 1 es el MVP
+   y Hito 2 la segunda entrega. Los textos de esta lista
    son los que se ven en pantalla: para cambiar el
    discurso de la presentación, se edita aquí.
 ───────────────────────────────────────────── */
@@ -22,7 +22,7 @@ export const MARCA = {
 
 export const HITOS = {
   1: { nombre: "Hito 1", estado: "En producción", color: "var(--cian)" },
-  2: { nombre: "Hito 2", estado: "Proyectado", color: "var(--verde)" },
+  2: { nombre: "Hito 2", estado: "En producción", color: "var(--verde)" },
 }
 
 export const MODULOS = [
@@ -138,18 +138,19 @@ export const MODULOS = [
     hito: 2,
     orden: "Módulo 06",
     rotulo: "Gestión Comercial",
-    titulo: "Motor de Originación y Conversión Inteligente",
-    subtitulo: "Alcance proyectado · pendiente de diseño",
+    titulo: "Motor de Originación y Conversión",
+    subtitulo: "De la captura del prospecto a la firma del contrato",
     resumen: "Cubre de punta a punta el viaje del prospecto, desde la captura hasta la firma del contrato.",
     capacidades: [
       ["Captura en cualquier canal", "El prospecto entra por donde esté y queda perfilado desde el primer contacto."],
-      ["Evaluación de riesgo", "Una licuadora de datos que cruza IA, centrales de riesgo y el core del negocio."],
-      ["Simulación de producto", "Condiciones y escenarios antes de formalizar."],
+      ["Evaluación de riesgo", "Cruza centrales de riesgo, validación de identidad y las reglas del negocio para calificar cada solicitud."],
+      ["Simulación de producto", "Condiciones y cuotas antes de formalizar, dentro de la tasa de usura vigente."],
       ["Firma electrónica", "Contratación en línea con su trazabilidad."],
       ["Rastro del desistimiento", "Quién abandonó, en qué paso y por qué, para retomarlo después."],
+      ["Metas y equipos", "Metas comerciales por equipo y por asesor, con su avance a la vista."],
     ],
     conexion:
-      "Los casos exitosos detonan flujos de desembolso y encuestas de PQRSF. Los prospectos fríos quedan registrados con su contexto para alimentar Envíos Masivos y hacer remarketing más adelante.",
+      "Los casos exitosos detonan flujos de desembolso y encuestas de PQRSF. Los prospectos fríos quedan registrados con su contexto para retomarlos con campañas de remarketing en Envíos Masivos.",
     conecta: ["flujos", "masivos", "pqrsf", "dashboard"],
   },
   {
@@ -159,13 +160,14 @@ export const MODULOS = [
     orden: "Módulo 07",
     rotulo: "Cobranza y Jurídica",
     titulo: "Gestión Inteligente de Cobranza y Jurídica",
-    subtitulo: "Alcance proyectado",
+    subtitulo: "Del cobro preventivo al expediente jurídico",
     resumen: "Protege la salud financiera de la cartera, del cobro preventivo al expediente jurídico.",
     capacidades: [
-      ["Cobro preventivo", "Contacto antes del vencimiento, con segmentación dinámica de mora."],
-      ["Acuerdos de pago", "Negociación uno a uno y seguimiento de lo pactado."],
-      ["Expedientes digitales", "Gestión pre-jurídica, litigios y su documentación."],
-      ["Provisiones contables", "El impacto de la cartera reflejado en los libros."],
+      ["Cartera segmentada", "Cada deudor clasificado por mora y prioridad, con su historial y sus documentos."],
+      ["Acuerdos de pago", "Negociación uno a uno, firma del acuerdo y seguimiento de lo pactado."],
+      ["Pagos en línea", "Pasarelas de pago y registro de pagos manuales, con la liquidación siempre al día."],
+      ["Expedientes jurídicos", "Gestión pre-jurídica y jurídica con documentos generados desde plantillas."],
+      ["Tasa de usura", "Intereses calculados con la tasa vigente para no salirse de la ley."],
     ],
     conexion:
       "Se sincroniza con Envíos Masivos para las estrategias de contacto a gran escala respetando la Ley 2300, y usa la Bandeja Omnicanal para llegar a acuerdos uno a uno. Cada paso queda registrado en el Panel 360°.",
@@ -178,16 +180,17 @@ export const MODULOS = [
     orden: "Módulo 08",
     rotulo: "Base de Conocimiento",
     titulo: "Base de Conocimiento",
-    subtitulo: "Alcance proyectado · el cerebro de la plataforma",
-    resumen: "Un repositorio único con buscador semántico que pone la misma respuesta en manos de toda la empresa.",
+    subtitulo: "El cerebro de la plataforma",
+    resumen: "Un repositorio único que pone la misma respuesta en manos de toda la empresa.",
     capacidades: [
-      ["Repositorio unificado", "Manuales, políticas, guías operativas y respuestas frecuentes en un solo lugar."],
-      ["Buscador semántico", "Encuentra por significado, no por palabra exacta."],
-      ["Respuestas sugeridas", "El asesor recibe la respuesta correcta mientras atiende."],
-      ["Una sola versión de la verdad", "Todas las áreas hablan el mismo idioma."],
+      ["Repositorio unificado", "Manuales, políticas, guías y respuestas frecuentes, con documentos, imágenes, video y audio."],
+      ["Visibilidad por rol", "Cada área ve las categorías que le corresponden."],
+      ["Búsqueda en todo el contenido", "Por título, resumen y texto de cada artículo."],
+      ["Lectura obligatoria", "Cada persona confirma que leyó, y se sabe quién falta."],
+      ["Una sola versión de la verdad", "Historial de versiones y aviso de relectura cuando un cambio es importante."],
     ],
     conexion:
-      "Alimenta a toda la empresa: nutre las respuestas automáticas del chatbot, asiste al asesor comercial durante la originación y apoya a los agentes de PQRSF en sus resoluciones.",
+      "Alimenta a toda la empresa: el agente de PQRSF, el asesor comercial y el equipo de atención consultan la misma respuesta. Es la base sobre la que se conecta el asistente virtual.",
     conecta: ["pqrsf", "individuales", "comercial", "dashboard"],
   },
 ]

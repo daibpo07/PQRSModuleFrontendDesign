@@ -41,12 +41,12 @@ export function crearPanel(raiz, { alPedirModulo } = {}) {
         ${MARCA.capas.map(([t, d]) => `<div class="capa"><dt>${t}</dt><dd>${d}</dd></div>`).join("")}
       </dl>
       <div class="hitos-resumen">
-        <div class="hito-resumen produccion" data-anima>
+        <div class="hito-resumen hito1" data-anima>
           <h3>Hito 1 · En producción</h3>
           <p>PQRSDF, Envíos Individuales, Envíos Masivos, Flujos de Trabajo y Dashboard &amp; Panel 360°.</p>
         </div>
-        <div class="hito-resumen proyectado" data-anima>
-          <h3>Hito 2 · Proyectado</h3>
+        <div class="hito-resumen hito2" data-anima>
+          <h3>Hito 2 · En producción</h3>
           <p>Gestión Comercial, Cobranza y Jurídica, y Base de Conocimiento.</p>
         </div>
       </div>
@@ -63,8 +63,8 @@ export function crearPanel(raiz, { alPedirModulo } = {}) {
 
   function ficha(m) {
     raiz.style.setProperty("--tono", tono(m))
-    const clase = m.hito === 1 ? "produccion" : "proyectado"
-    const etiqueta = m.hito === 1 ? "En producción · Hito 1" : "Proyectado · Hito 2"
+    const clase = `hito${m.hito}`
+    const etiqueta = `En producción · Hito ${m.hito}`
     raiz.innerHTML = `
       <button class="cerrar-ficha" type="button" aria-label="Volver al ecosistema">&times;</button>
       <span class="insignia ${clase}" data-anima><span class="chispa"></span>${etiqueta}</span>
@@ -76,7 +76,7 @@ export function crearPanel(raiz, { alPedirModulo } = {}) {
         </div>
       </div>
       <p class="resumen-ficha" data-anima>${m.resumen}</p>
-      <p class="rotulo-bloque" data-anima>${m.hito === 1 ? "Qué permite hacer" : "Alcance previsto"}</p>
+      <p class="rotulo-bloque" data-anima>Qué permite hacer</p>
       <ul class="capacidades">
         ${m.capacidades.map(([titulo, detalle]) => `<li data-anima><b>${titulo}.</b> ${detalle}</li>`).join("")}
       </ul>

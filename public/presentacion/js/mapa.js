@@ -4,8 +4,8 @@ import { ICONOS, MODULOS, POR_ID } from "./datos.js"
    Mapa del ecosistema
 
    Constelación: el núcleo al centro, los cinco
-   módulos en producción en el anillo interior y
-   los tres proyectados en la órbita exterior.
+   módulos del Hito 1 en el anillo interior y los
+   tres del Hito 2 en la órbita exterior.
    Cada módulo es un orbe con su nombre al lado,
    puesto hacia afuera del círculo para que las
    pastillas nunca se pisen.
@@ -40,16 +40,16 @@ export function crearMapa(raiz, { alElegir } = {}) {
 
   /* Posición de cada módulo en unidades del círculo (centro = 0,0) */
   const geometria = {}
-  const enProduccion = MODULOS.filter((m) => m.hito === 1)
-  const proyectados = MODULOS.filter((m) => m.hito === 2)
+  const hito1 = MODULOS.filter((m) => m.hito === 1)
+  const hito2 = MODULOS.filter((m) => m.hito === 2)
 
   const ubicar = (m, grados, radio) => {
     const rad = (grados * Math.PI) / 180
     geometria[m.id] = { dx: Math.cos(rad) * radio, dy: Math.sin(rad) * radio, lado: ladoDelRotulo(grados) }
   }
-  enProduccion.forEach((m, i) => ubicar(m, -90 + i * (360 / enProduccion.length), RADIO_INTERIOR))
-  /* Los proyectados caen en los huecos del anillo interior */
-  proyectados.forEach((m, i) => ubicar(m, -90 + 36 + i * 144, RADIO_EXTERIOR))
+  hito1.forEach((m, i) => ubicar(m, -90 + i * (360 / hito1.length), RADIO_INTERIOR))
+  /* Los del Hito 2 caen en los huecos del anillo interior */
+  hito2.forEach((m, i) => ubicar(m, -90 + 36 + i * 144, RADIO_EXTERIOR))
 
   /* ── Hilos ── */
   const hiloNucleo = {}
@@ -57,7 +57,6 @@ export function crearMapa(raiz, { alElegir } = {}) {
     const trazo = document.createElementNS(SVG, "path")
     trazo.setAttribute("class", "hilo hilo-nucleo")
     trazo.setAttribute("stroke", tonoCrudo(m))
-    if (m.hito === 2) trazo.setAttribute("stroke-dasharray", "7 7")
     hilos.appendChild(trazo)
     hiloNucleo[m.id] = trazo
   })
@@ -90,7 +89,7 @@ export function crearMapa(raiz, { alElegir } = {}) {
     const g = geometria[m.id]
     const nodo = document.createElement("button")
     nodo.type = "button"
-    nodo.className = `nodo ${m.hito === 1 ? "produccion" : "proyectado"} rotulo-${g.lado}`
+    nodo.className = `nodo hito${m.hito} rotulo-${g.lado}`
     nodo.style.setProperty("--tono", tono(m))
     nodo.dataset.id = m.id
     nodo.setAttribute("aria-pressed", "false")
@@ -107,14 +106,14 @@ export function crearMapa(raiz, { alElegir } = {}) {
 
     const tarjeta = document.createElement("button")
     tarjeta.type = "button"
-    tarjeta.className = `tarjeta-modulo ${m.hito === 1 ? "produccion" : "proyectado"}`
+    tarjeta.className = `tarjeta-modulo hito${m.hito}`
     tarjeta.style.setProperty("--tono", tono(m))
     tarjeta.dataset.id = m.id
     tarjeta.setAttribute("aria-pressed", "false")
     tarjeta.innerHTML = `
       <svg viewBox="0 0 24 24" aria-hidden="true">${ICONOS[m.id]}</svg>
       <span>
-        <span class="estado-nodo">${m.hito === 1 ? "En producción" : "Proyectado"}</span>
+        <span class="estado-nodo">En producción · Hito ${m.hito}</span>
         <span class="rotulo">${m.rotulo}</span>
       </span>`
     tarjeta.addEventListener("click", () => elegir(m.id))
@@ -189,7 +188,7 @@ export function crearMapa(raiz, { alElegir } = {}) {
   let seleccion = null
   let filtro = "todos"
 
-  const visible = (m) => filtro === "todos" || (filtro === "produccion" ? m.hito === 1 : m.hito === 2)
+  const visible = (m) => filtro === "todos" || filtro === `hito${m.hito}`
 
   function pintar() {
     const activo = seleccion ? POR_ID[seleccion] : null
